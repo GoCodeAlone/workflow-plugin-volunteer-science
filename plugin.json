@@ -1,24 +1,31 @@
 {
-    "name": "scaffold-workflow-plugin",
-    "version": "0.0.0",
-    "description": "Scaffold repo for new workflow plugins. NOT an installable plugin — see README for the instantiation flow.",
-    "author": "GoCodeAlone",
-    "license": "MIT",
-    "type": "scaffold",
-    "tier": "community",
-    "private": false,
-    "minEngineVersion": "0.62.0",
-    "keywords": ["scaffold", "template"],
-    "homepage": "https://github.com/GoCodeAlone/scaffold-workflow-plugin",
-    "repository": "https://github.com/GoCodeAlone/scaffold-workflow-plugin",
-    "capabilities": {
-        "configProvider": false,
-        "moduleTypes": ["TEMPLATE.module"],
-        "stepTypes": ["TEMPLATE.step"],
-        "triggerTypes": [],
-        "iacProvider": {
-            "resourceTypes": ["TEMPLATE.resource"]
-        }
-    },
-    "contracts": []
+  "name": "workflow-plugin-volunteer-science",
+  "version": "0.0.0",
+  "description": "Volunteer science provider catalog plugin for workflow-compute.",
+  "author": "GoCodeAlone",
+  "license": "MIT",
+  "type": "external",
+  "tier": "community",
+  "private": false,
+  "minEngineVersion": "0.62.0",
+  "keywords": [
+    "volunteer-science",
+    "workflow-compute",
+    "provider-catalog"
+  ],
+  "homepage": "https://github.com/GoCodeAlone/workflow-plugin-volunteer-science",
+  "repository": "https://github.com/GoCodeAlone/workflow-plugin-volunteer-science",
+  "dependencies": [
+    {
+      "name": "workflow-plugin-compute-core",
+      "constraint": ">=0.0.0"
+    }
+  ],
+  "capabilities": {
+    "configProvider": false,
+    "moduleTypes": [],
+    "stepTypes": [],
+    "triggerTypes": []
+  },
+  "contracts": []
 }
