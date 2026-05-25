@@ -92,3 +92,37 @@ func TestFoldingUpstreamClientRequirement_DocumentsImagePolicy(t *testing.T) {
 		t.Fatalf("folding upstream requirement should include CPU/GPU image-family guidance: %+v", req.ImagePolicy)
 	}
 }
+
+func TestFoldingProviderContract_DocumentsWarmServiceRuntime(t *testing.T) {
+	contract := catalog.FoldingProviderContract(
+		"folding-at-home-client-v1",
+		"v1.0.0",
+		"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+	)
+	if err := contract.Validate(); err != nil {
+		t.Fatalf("folding provider contract invalid: %v", err)
+	}
+	if contract.ProtocolVersion != catalog.Version ||
+		contract.PluginID != "workflow-plugin-volunteer-science" ||
+		contract.ProviderID != "folding-at-home" ||
+		contract.ContractID != "folding-at-home.client.v1" ||
+		contract.Version != "v1.0.0" {
+		t.Fatalf("folding provider contract identity: %+v", contract)
+	}
+	if contract.OperatingModes[0] != catalog.NetworkModeWarmService ||
+		contract.WorkloadKinds[0] != string(catalog.WorkloadService) ||
+		contract.ExecutorProviders[0] != "service-sandboxed-container" ||
+		contract.NetworkModes[0] != catalog.NetworkModeDirect {
+		t.Fatalf("folding provider contract runtime envelope: %+v", contract)
+	}
+	if len(contract.RuntimeContract.Profiles) != 1 {
+		t.Fatalf("runtime profiles: %+v", contract.RuntimeContract)
+	}
+	runtime := contract.RuntimeContract.Profiles[0]
+	if runtime.ExecutorProvider != "service-sandboxed-container" ||
+		runtime.ExecutionSecurityTier != catalog.ExecutionSandboxedContainer ||
+		runtime.ProofTier != catalog.ProofArtifactHash ||
+		runtime.UpstreamClientConformance != catalog.UpstreamClientConformanceShapeOnly {
+		t.Fatalf("folding runtime profile: %+v", runtime)
+	}
+}

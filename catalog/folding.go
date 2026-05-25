@@ -2,6 +2,29 @@ package catalog
 
 const volunteerSciencePluginID = "workflow-plugin-volunteer-science"
 
+func FoldingProviderContract(id, version, configSchemaDigest string) ProviderContract {
+	runtimeProfile := DefaultProviderRuntimeProfile("service-sandboxed-container", ExecutionSandboxedContainer, ProofArtifactHash)
+	runtimeProfile.UpstreamClientConformance = UpstreamClientConformanceShapeOnly
+	return ProviderContract{
+		ProtocolVersion:        Version,
+		ID:                     id,
+		DisplayName:            "Folding@home client",
+		PluginID:               volunteerSciencePluginID,
+		ProviderID:             "folding-at-home",
+		ContractID:             "folding-at-home.client.v1",
+		Version:                version,
+		ConfigSchemaRef:        "schema://providers/workflow-plugin-volunteer-science/folding-at-home/v1",
+		ConfigSchemaDigest:     configSchemaDigest,
+		OperatingModes:         []NetworkOperatingMode{NetworkModeWarmService},
+		WorkloadKinds:          []string{string(WorkloadService)},
+		ExecutorProviders:      []string{"service-sandboxed-container"},
+		ExecutionSecurityTiers: []ExecutionSecurityTier{ExecutionSandboxedContainer},
+		ProofTiers:             []ProofTier{ProofArtifactHash},
+		NetworkModes:           []NetworkMode{NetworkModeDirect},
+		RuntimeContract:        ProviderRuntimeContract{Profiles: []ProviderRuntimeProfile{runtimeProfile}},
+	}
+}
+
 func FoldingUpstreamClientRequirement() ProviderUpstreamClientRequirement {
 	runtime := DefaultProviderRuntimeProfile("service-sandboxed-container", ExecutionSandboxedContainer, ProofArtifactHash)
 	return ProviderUpstreamClientRequirement{
